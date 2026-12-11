@@ -1,0 +1,1811 @@
+
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--  <meta charset="UTF-8">-->
+<!--  <title>History - AquaVision</title>-->
+<!--  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">-->
+<!--  <style>-->
+<!--    * {-->
+<!--      margin: 0;-->
+<!--      padding: 0;-->
+<!--      box-sizing: border-box;-->
+<!--    }-->
+
+<!--    body {-->
+<!--      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;-->
+<!--      margin: 0;-->
+<!--      padding: 0;-->
+<!--      min-height: 100vh;-->
+<!--      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);-->
+<!--      position: relative;-->
+<!--      overflow-x: hidden;-->
+<!--    }-->
+
+<!--    /* Animated Background */-->
+<!--    body::before {-->
+<!--      content: '';-->
+<!--      position: fixed;-->
+<!--      top: 0;-->
+<!--      left: 0;-->
+<!--      width: 100%;-->
+<!--      height: 100%;-->
+<!--      background:-->
+<!--        radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),-->
+<!--        radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),-->
+<!--        radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.3) 0%, transparent 50%);-->
+<!--      animation: backgroundMove 20s ease-in-out infinite;-->
+<!--      z-index: -1;-->
+<!--    }-->
+
+<!--    @keyframes backgroundMove {-->
+<!--      0%, 100% { transform: translate(0, 0) rotate(0deg); }-->
+<!--      33% { transform: translate(30px, -30px) rotate(120deg); }-->
+<!--      66% { transform: translate(-20px, 20px) rotate(240deg); }-->
+<!--    }-->
+
+<!--    /* Floating Particles */-->
+<!--    .particles {-->
+<!--      position: fixed;-->
+<!--      top: 0;-->
+<!--      left: 0;-->
+<!--      width: 100%;-->
+<!--      height: 100%;-->
+<!--      pointer-events: none;-->
+<!--      z-index: 1;-->
+<!--    }-->
+
+<!--    .particle {-->
+<!--      position: absolute;-->
+<!--      background: rgba(255, 255, 255, 0.7);-->
+<!--      border-radius: 50%;-->
+<!--      animation: float 15s infinite linear;-->
+<!--    }-->
+
+<!--    .particle:nth-child(1) { width: 4px; height: 4px; left: 10%; animation-delay: 0s; }-->
+<!--    .particle:nth-child(2) { width: 6px; height: 6px; left: 20%; animation-delay: 2s; }-->
+<!--    .particle:nth-child(3) { width: 3px; height: 3px; left: 30%; animation-delay: 4s; }-->
+<!--    .particle:nth-child(4) { width: 5px; height: 5px; left: 40%; animation-delay: 6s; }-->
+<!--    .particle:nth-child(5) { width: 4px; height: 4px; left: 50%; animation-delay: 8s; }-->
+<!--    .particle:nth-child(6) { width: 7px; height: 7px; left: 60%; animation-delay: 10s; }-->
+<!--    .particle:nth-child(7) { width: 3px; height: 3px; left: 70%; animation-delay: 12s; }-->
+<!--    .particle:nth-child(8) { width: 5px; height: 5px; left: 80%; animation-delay: 14s; }-->
+<!--    .particle:nth-child(9) { width: 4px; height: 4px; left: 90%; animation-delay: 16s; }-->
+
+<!--    @keyframes float {-->
+<!--      0% {-->
+<!--        transform: translateY(100vh) translateX(0px) rotate(0deg);-->
+<!--        opacity: 0;-->
+<!--      }-->
+<!--      10% { opacity: 1; }-->
+<!--      90% { opacity: 1; }-->
+<!--      100% {-->
+<!--        transform: translateY(-100vh) translateX(100px) rotate(360deg);-->
+<!--        opacity: 0;-->
+<!--      }-->
+<!--    }-->
+
+<!--    /* Header Styles */-->
+<!--    header {-->
+<!--      background: linear-gradient(135deg, rgba(0, 96, 100, 0.95) 0%, rgba(0, 77, 64, 0.95) 100%);-->
+<!--      backdrop-filter: blur(10px);-->
+<!--      color: white;-->
+<!--      padding: 25px;-->
+<!--      text-align: center;-->
+<!--      position: relative;-->
+<!--      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);-->
+<!--      border-bottom: 2px solid rgba(255, 255, 255, 0.1);-->
+<!--      animation: slideDown 1s ease-out;-->
+<!--    }-->
+
+<!--    @keyframes slideDown {-->
+<!--      from { transform: translateY(-100%); opacity: 0; }-->
+<!--      to { transform: translateY(0); opacity: 1; }-->
+<!--    }-->
+
+<!--    .logo-title {-->
+<!--      display: flex;-->
+<!--      align-items: center;-->
+<!--      justify-content: center;-->
+<!--      gap: 20px;-->
+<!--      animation: fadeInUp 1.2s ease-out 0.3s both;-->
+<!--    }-->
+
+<!--    @keyframes fadeInUp {-->
+<!--      from { transform: translateY(30px); opacity: 0; }-->
+<!--      to { transform: translateY(0); opacity: 1; }-->
+<!--    }-->
+
+<!--    .logo {-->
+<!--      width: 60px;-->
+<!--      height: 60px;-->
+<!--      border-radius: 50%;-->
+<!--      border: 3px solid rgba(255, 255, 255, 0.3);-->
+<!--      animation: logoSpin 3s ease-in-out infinite;-->
+<!--      transition: transform 0.3s ease;-->
+<!--    }-->
+
+<!--    .logo:hover {-->
+<!--      transform: scale(1.1);-->
+<!--    }-->
+
+<!--    @keyframes logoSpin {-->
+<!--      0%, 100% { transform: rotate(0deg) scale(1); }-->
+<!--      50% { transform: rotate(180deg) scale(1.05); }-->
+<!--    }-->
+
+<!--    h1 {-->
+<!--      font-size: 2rem;-->
+<!--      font-weight: 700;-->
+<!--      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);-->
+<!--      background: linear-gradient(45deg, #fff, #e0f7fa, #fff);-->
+<!--      -webkit-background-clip: text;-->
+<!--      -webkit-text-fill-color: transparent;-->
+<!--      background-clip: text;-->
+<!--      animation: textShimmer 3s ease-in-out infinite;-->
+<!--    }-->
+
+<!--    @keyframes textShimmer {-->
+<!--      0%, 100% { background-position: 0% 50%; }-->
+<!--      50% { background-position: 100% 50%; }-->
+<!--    }-->
+
+<!--    /* Navigation Styles */-->
+<!--    nav {-->
+<!--      display: flex;-->
+<!--      justify-content: center;-->
+<!--      gap: 30px;-->
+<!--      background: linear-gradient(135deg, rgba(0, 77, 64, 0.9) 0%, rgba(0, 96, 100, 0.9) 100%);-->
+<!--      backdrop-filter: blur(10px);-->
+<!--      padding: 15px 0;-->
+<!--      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);-->
+<!--      position: relative;-->
+<!--      animation: slideIn 1s ease-out 0.5s both;-->
+<!--    }-->
+
+<!--    @keyframes slideIn {-->
+<!--      from { transform: translateX(-100%); opacity: 0; }-->
+<!--      to { transform: translateX(0); opacity: 1; }-->
+<!--    }-->
+
+<!--    nav a {-->
+<!--      color: white;-->
+<!--      text-decoration: none;-->
+<!--      font-weight: 600;-->
+<!--      padding: 12px 24px;-->
+<!--      border-radius: 25px;-->
+<!--      transition: all 0.3s ease;-->
+<!--      position: relative;-->
+<!--      overflow: hidden;-->
+<!--    }-->
+
+<!--    nav a::before {-->
+<!--      content: '';-->
+<!--      position: absolute;-->
+<!--      top: 0;-->
+<!--      left: -100%;-->
+<!--      width: 100%;-->
+<!--      height: 100%;-->
+<!--      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);-->
+<!--      transition: left 0.5s;-->
+<!--    }-->
+
+<!--    nav a:hover::before {-->
+<!--      left: 100%;-->
+<!--    }-->
+
+<!--    nav a:hover, nav a.active {-->
+<!--      background: linear-gradient(45deg, #ff6b6b, #4ecdc4);-->
+<!--      transform: translateY(-3px);-->
+<!--      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);-->
+<!--    }-->
+
+<!--    /* Dark Mode Toggle */-->
+<!--    .dark-toggle {-->
+<!--      position: fixed;-->
+<!--      top: 20px;-->
+<!--      right: 20px;-->
+<!--      background: linear-gradient(45deg, #667eea, #764ba2);-->
+<!--      color: white;-->
+<!--      border: none;-->
+<!--      padding: 12px;-->
+<!--      border-radius: 50%;-->
+<!--      cursor: pointer;-->
+<!--      font-size: 1.2rem;-->
+<!--      z-index: 1000;-->
+<!--      transition: all 0.3s ease;-->
+<!--      animation: pulse 2s infinite;-->
+<!--    }-->
+
+<!--    @keyframes pulse {-->
+<!--      0% { box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7); }-->
+<!--      70% { box-shadow: 0 0 0 10px rgba(102, 126, 234, 0); }-->
+<!--      100% { box-shadow: 0 0 0 0 rgba(102, 126, 234, 0); }-->
+<!--    }-->
+
+<!--    .dark-toggle:hover {-->
+<!--      transform: scale(1.1) rotate(180deg);-->
+<!--    }-->
+
+<!--    /* Main Container */-->
+<!--    .container {-->
+<!--      max-width: 900px;-->
+<!--      margin: 40px auto;-->
+<!--      padding: 40px;-->
+<!--      background: rgba(255, 255, 255, 0.95);-->
+<!--      backdrop-filter: blur(20px);-->
+<!--      border-radius: 25px;-->
+<!--      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);-->
+<!--      text-align: center;-->
+<!--      position: relative;-->
+<!--      z-index: 10;-->
+<!--      animation: containerFadeIn 1.5s ease-out 0.8s both;-->
+<!--      border: 1px solid rgba(255, 255, 255, 0.2);-->
+<!--    }-->
+
+<!--    @keyframes containerFadeIn {-->
+<!--      from { transform: translateY(50px) scale(0.9); opacity: 0; }-->
+<!--      to { transform: translateY(0) scale(1); opacity: 1; }-->
+<!--    }-->
+
+<!--    .container h1 {-->
+<!--      font-size: 2.5rem;-->
+<!--      margin-bottom: 20px;-->
+<!--      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);-->
+<!--      -webkit-background-clip: text;-->
+<!--      -webkit-text-fill-color: transparent;-->
+<!--      background-clip: text;-->
+<!--      animation: titleBounce 2s ease-in-out infinite;-->
+<!--    }-->
+
+<!--    @keyframes titleBounce {-->
+<!--      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }-->
+<!--      40% { transform: translateY(-10px); }-->
+<!--      60% { transform: translateY(-5px); }-->
+<!--    }-->
+
+<!--    .container p {-->
+<!--      font-size: 1.2rem;-->
+<!--      color: #666;-->
+<!--      margin-bottom: 40px;-->
+<!--      animation: fadeIn 2s ease-out 1s both;-->
+<!--    }-->
+
+<!--    @keyframes fadeIn {-->
+<!--      from { opacity: 0; }-->
+<!--      to { opacity: 1; }-->
+<!--    }-->
+
+<!--    /* Button Container */-->
+<!--    .btn-container {-->
+<!--      margin-bottom: 40px;-->
+<!--      animation: buttonsSlideUp 1.5s ease-out 1.2s both;-->
+<!--    }-->
+
+<!--    @keyframes buttonsSlideUp {-->
+<!--      from { transform: translateY(30px); opacity: 0; }-->
+<!--      to { transform: translateY(0); opacity: 1; }-->
+<!--    }-->
+
+<!--    .btn-choice {-->
+<!--      padding: 18px 36px;-->
+<!--      margin: 0 15px;-->
+<!--      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);-->
+<!--      color: white;-->
+<!--      border: none;-->
+<!--      border-radius: 50px;-->
+<!--      cursor: pointer;-->
+<!--      font-size: 1.1rem;-->
+<!--      font-weight: 600;-->
+<!--      transition: all 0.3s ease;-->
+<!--      position: relative;-->
+<!--      overflow: hidden;-->
+<!--      text-transform: uppercase;-->
+<!--      letter-spacing: 1px;-->
+<!--    }-->
+
+<!--    .btn-choice::before {-->
+<!--      content: '';-->
+<!--      position: absolute;-->
+<!--      top: 50%;-->
+<!--      left: 50%;-->
+<!--      width: 0;-->
+<!--      height: 0;-->
+<!--      background: rgba(255, 255, 255, 0.3);-->
+<!--      border-radius: 50%;-->
+<!--      transition: width 0.6s, height 0.6s;-->
+<!--      transform: translate(-50%, -50%);-->
+<!--    }-->
+
+<!--    .btn-choice:hover::before {-->
+<!--      width: 300px;-->
+<!--      height: 300px;-->
+<!--    }-->
+
+<!--    .btn-choice:hover {-->
+<!--      transform: translateY(-5px) scale(1.05);-->
+<!--      box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);-->
+<!--    }-->
+
+<!--    .btn-choice:active {-->
+<!--      transform: translateY(-2px) scale(1.02);-->
+<!--    }-->
+
+<!--    /* Upload Sections */-->
+<!--    .upload-section {-->
+<!--      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);-->
+<!--      padding: 40px;-->
+<!--      border-radius: 20px;-->
+<!--      margin: 30px 0;-->
+<!--      border: 2px dashed rgba(102, 126, 234, 0.3);-->
+<!--      transition: all 0.3s ease;-->
+<!--      animation: sectionFadeIn 0.8s ease-out;-->
+<!--    }-->
+
+<!--    @keyframes sectionFadeIn {-->
+<!--      from { transform: scale(0.9) rotateX(10deg); opacity: 0; }-->
+<!--      to { transform: scale(1) rotateX(0deg); opacity: 1; }-->
+<!--    }-->
+
+<!--    .upload-section:hover {-->
+<!--      border-color: rgba(102, 126, 234, 0.6);-->
+<!--      background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%);-->
+<!--      transform: translateY(-5px);-->
+<!--      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);-->
+<!--    }-->
+
+<!--    .upload-section h2 {-->
+<!--      font-size: 2rem;-->
+<!--      margin-bottom: 30px;-->
+<!--      color: #667eea;-->
+<!--      animation: headingPulse 3s ease-in-out infinite;-->
+<!--    }-->
+
+<!--    @keyframes headingPulse {-->
+<!--      0%, 100% { transform: scale(1); }-->
+<!--      50% { transform: scale(1.02); }-->
+<!--    }-->
+
+<!--    /* Form Styles */-->
+<!--    input[type="file"] {-->
+<!--      margin: 20px 0;-->
+<!--      padding: 15px;-->
+<!--      border: 2px solid rgba(102, 126, 234, 0.3);-->
+<!--      border-radius: 15px;-->
+<!--      background: rgba(255, 255, 255, 0.9);-->
+<!--      font-size: 1rem;-->
+<!--      transition: all 0.3s ease;-->
+<!--      width: 100%;-->
+<!--      max-width: 400px;-->
+<!--    }-->
+
+<!--    input[type="file"]:focus {-->
+<!--      outline: none;-->
+<!--      border-color: #667eea;-->
+<!--      box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);-->
+<!--    }-->
+
+<!--    input[type="submit"] {-->
+<!--      padding: 18px 40px;-->
+<!--      background: linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 100%);-->
+<!--      color: white;-->
+<!--      border: none;-->
+<!--      border-radius: 50px;-->
+<!--      cursor: pointer;-->
+<!--      font-size: 1.1rem;-->
+<!--      font-weight: 600;-->
+<!--      transition: all 0.3s ease;-->
+<!--      text-transform: uppercase;-->
+<!--      letter-spacing: 1px;-->
+<!--      margin-top: 20px;-->
+<!--    }-->
+
+<!--    input[type="submit"]:hover {-->
+<!--      transform: translateY(-3px) scale(1.05);-->
+<!--      box-shadow: 0 15px 35px rgba(255, 107, 107, 0.4);-->
+<!--    }-->
+
+<!--    /* Result Styles */-->
+<!--    .result {-->
+<!--      background: linear-gradient(135deg, rgba(0, 77, 64, 0.9) 0%, rgba(0, 96, 100, 0.9) 100%);-->
+<!--      color: white;-->
+<!--      padding: 30px;-->
+<!--      border-radius: 20px;-->
+<!--      margin-top: 30px;-->
+<!--      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);-->
+<!--      animation: resultSlideIn 0.8s ease-out;-->
+<!--      border: 1px solid rgba(255, 255, 255, 0.2);-->
+<!--    }-->
+
+<!--    @keyframes resultSlideIn {-->
+<!--      from { transform: translateX(-100px); opacity: 0; }-->
+<!--      to { transform: translateX(0); opacity: 1; }-->
+<!--    }-->
+
+<!--    .result h3 {-->
+<!--      font-size: 1.8rem;-->
+<!--      margin-bottom: 20px;-->
+<!--      animation: resultTitleGlow 2s ease-in-out infinite alternate;-->
+<!--    }-->
+
+<!--    @keyframes resultTitleGlow {-->
+<!--      from { text-shadow: 0 0 5px rgba(255, 255, 255, 0.5); }-->
+<!--      to { text-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 0 0 30px rgba(255, 255, 255, 0.6); }-->
+<!--    }-->
+
+<!--    .result img {-->
+<!--      max-width: 100%;-->
+<!--      border-radius: 15px;-->
+<!--      margin-top: 20px;-->
+<!--      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);-->
+<!--      transition: transform 0.3s ease;-->
+<!--    }-->
+
+<!--    .result img:hover {-->
+<!--      transform: scale(1.05);-->
+<!--    }-->
+
+<!--    /* Info Panels */-->
+<!--    .info-panel {-->
+<!--      border-radius: 15px;-->
+<!--      padding: 25px;-->
+<!--      margin: 30px 0;-->
+<!--      position: relative;-->
+<!--      overflow: hidden;-->
+<!--      animation: panelSlideIn 1s ease-out;-->
+<!--    }-->
+
+<!--    @keyframes panelSlideIn {-->
+<!--      from { transform: translateY(30px); opacity: 0; }-->
+<!--      to { transform: translateY(0); opacity: 1; }-->
+<!--    }-->
+
+<!--    .species-info {-->
+<!--      background: linear-gradient(135deg, #e6f7ff 0%, #bae7ff 100%);-->
+<!--      border: 2px solid #91d5ff;-->
+<!--      color: #0050b3;-->
+<!--    }-->
+
+<!--    .disease-info {-->
+<!--      background: linear-gradient(135deg, #fff2f0 0%, #ffccc7 100%);-->
+<!--      border: 2px solid #ffaaa5;-->
+<!--      color: #a8071a;-->
+<!--    }-->
+
+<!--    .download-btn {-->
+<!--      display: inline-block;-->
+<!--      padding: 12px 24px;-->
+<!--      background: linear-gradient(45deg, #52c41a, #73d13d);-->
+<!--      color: white;-->
+<!--      text-decoration: none;-->
+<!--      border-radius: 25px;-->
+<!--      margin-top: 15px;-->
+<!--      transition: all 0.3s ease;-->
+<!--      font-weight: 600;-->
+<!--    }-->
+
+<!--    .download-btn:hover {-->
+<!--      transform: translateY(-3px);-->
+<!--      box-shadow: 0 10px 25px rgba(82, 196, 26, 0.4);-->
+<!--    }-->
+
+<!--    /* Footer */-->
+<!--    footer {-->
+<!--      text-align: center;-->
+<!--      padding: 40px 20px;-->
+<!--      background: linear-gradient(135deg, rgba(0, 96, 100, 0.9) 0%, rgba(0, 77, 64, 0.9) 100%);-->
+<!--      backdrop-filter: blur(10px);-->
+<!--      color: white;-->
+<!--      margin-top: 60px;-->
+<!--      font-size: 1.1rem;-->
+<!--      animation: footerSlideUp 1s ease-out 2s both;-->
+<!--    }-->
+
+<!--    @keyframes footerSlideUp {-->
+<!--      from { transform: translateY(100%); opacity: 0; }-->
+<!--      to { transform: translateY(0); opacity: 1; }-->
+<!--    }-->
+
+<!--    /* Dark Mode */-->
+<!--    .dark {-->
+<!--      background: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 100%);-->
+<!--      color: #eee;-->
+<!--    }-->
+
+<!--    .dark .container {-->
+<!--      background: rgba(30, 30, 30, 0.95);-->
+<!--      color: #eee;-->
+<!--    }-->
+
+<!--    .dark .upload-section {-->
+<!--      background: rgba(40, 40, 40, 0.8);-->
+<!--      border-color: rgba(102, 126, 234, 0.5);-->
+<!--    }-->
+
+<!--    .dark input[type="file"] {-->
+<!--      background: rgba(50, 50, 50, 0.9);-->
+<!--      color: #eee;-->
+<!--      border-color: rgba(102, 126, 234, 0.5);-->
+<!--    }-->
+
+<!--    /* Responsive */-->
+<!--    @media (max-width: 768px) {-->
+<!--      .container {-->
+<!--        margin: 20px;-->
+<!--        padding: 20px;-->
+<!--      }-->
+
+<!--      .btn-choice {-->
+<!--        display: block;-->
+<!--        margin: 10px auto;-->
+<!--        width: 80%;-->
+<!--      }-->
+
+<!--      .logo-title {-->
+<!--        flex-direction: column;-->
+<!--        gap: 10px;-->
+<!--      }-->
+
+<!--      h1 {-->
+<!--        font-size: 1.5rem;-->
+<!--      }-->
+
+<!--      nav {-->
+<!--        flex-wrap: wrap;-->
+<!--        gap: 15px;-->
+<!--      }-->
+<!--    }-->
+<!--        table {-->
+<!--      width: 100%;-->
+<!--      border-collapse: collapse;-->
+<!--      margin-top: 20px;-->
+<!--    }-->
+
+<!--    th, td {-->
+<!--      border: 1px solid #004d40;-->
+<!--      padding: 10px;-->
+<!--      text-align: center;-->
+<!--    }-->
+
+<!--    th {-->
+<!--      background: #006064;-->
+<!--      color: white;-->
+<!--    }-->
+
+<!--    img.thumbnail {-->
+<!--      width: 60px;-->
+<!--      height: 60px;-->
+<!--      object-fit: cover;-->
+<!--      border-radius: 5px;-->
+<!--    }-->
+<!--  </style>-->
+<!--</head>-->
+
+<!--<body>-->
+<!--  &lt;!&ndash; Floating Particles &ndash;&gt;-->
+<!--  <div class="particles">-->
+<!--    <div class="particle"></div>-->
+<!--    <div class="particle"></div>-->
+<!--    <div class="particle"></div>-->
+<!--    <div class="particle"></div>-->
+<!--    <div class="particle"></div>-->
+<!--    <div class="particle"></div>-->
+<!--    <div class="particle"></div>-->
+<!--    <div class="particle"></div>-->
+<!--    <div class="particle"></div>-->
+<!--  </div>-->
+
+<!--  <header>-->
+<!--    <div class="logo-title">-->
+<!--      <div class="logo">-->
+<!--        <i class="fas fa-fish" style="font-size: 2rem; color: #4ecdc4;"></i>-->
+<!--      </div>-->
+<!--      <h1> AquaVision : AI-Powered Fish Species Detection and Disease Analysis</h1>-->
+<!--    </div>-->
+<!--  </header>-->
+
+<!--  &lt;!&ndash; Navigation &ndash;&gt;-->
+<!--  <nav>-->
+<!--    <a href="/"><i class="fas fa-home"></i> Home</a>-->
+<!--    <a href="/about"><i class="fas fa-info-circle"></i> About</a>-->
+<!--    <a href="/upload"><i class="fas fa-upload"></i> Upload</a>-->
+<!--    <a href="/history"  class="active"><i class="fas fa-history"></i> History</a>-->
+<!--    <a href="/contact"><i class="fas fa-envelope"></i> Contact</a>-->
+<!--  </nav>-->
+
+<!--  &lt;!&ndash; Dark Mode Toggle &ndash;&gt;-->
+<!--  <button class="dark-toggle" onclick="toggleDark()">-->
+<!--    <i class="fas fa-moon"></i>-->
+<!--  </button>-->
+
+<!--<input type="text" placeholder="Search species or disease..." onkeyup="filterTable(this.value)">-->
+<!--<script>-->
+<!--function filterTable(query) {-->
+<!--  if (!query.trim()) {-->
+<!--    document.querySelectorAll("#historyTable tbody tr").forEach(tr => {-->
+<!--      tr.style.display = "";-->
+<!--    });-->
+<!--    return;-->
+<!--  }-->
+<!--  document.querySelectorAll("#historyTable tbody tr").forEach(tr => {-->
+<!--    const text = tr.textContent.toLowerCase();-->
+<!--    tr.style.display = text.includes(query.toLowerCase()) ? "" : "none";-->
+<!--  });-->
+<!--}-->
+
+<!--    function showSection(type) {-->
+<!--      const sections = document.querySelectorAll('.upload-section');-->
+<!--      sections.forEach(section => {-->
+<!--        section.style.display = 'none';-->
+<!--        section.style.animation = 'none';-->
+<!--      });-->
+
+<!--      const targetSection = document.getElementById(type + '-section');-->
+<!--      targetSection.style.display = 'block';-->
+<!--      targetSection.style.animation = 'sectionFadeIn 0.8s ease-out';-->
+
+<!--      // Show sample result for demonstration-->
+<!--      document.getElementById('sample-result').style.display = 'block';-->
+<!--    }-->
+
+<!--    function toggleDark() {-->
+<!--      document.body.classList.toggle('dark');-->
+<!--      const icon = document.querySelector('.dark-toggle i');-->
+<!--      if (document.body.classList.contains('dark')) {-->
+<!--        icon.className = 'fas fa-sun';-->
+<!--      } else {-->
+<!--        icon.className = 'fas fa-moon';-->
+<!--      }-->
+<!--    }-->
+
+<!--    // Add some interactive effects-->
+<!--    document.addEventListener('mousemove', (e) => {-->
+<!--      const particles = document.querySelectorAll('.particle');-->
+<!--      particles.forEach((particle, index) => {-->
+<!--        const speed = (index + 1) * 0.01;-->
+<!--        const x = (window.innerWidth - e.pageX * speed) / 100;-->
+<!--        const y = (window.innerHeight - e.pageY * speed) / 100;-->
+
+<!--        particle.style.transform = `translate(${x}px, ${y}px)`;-->
+<!--      });-->
+<!--    });-->
+
+<!--    // Add loading animation for form submissions-->
+<!--    document.querySelectorAll('form').forEach(form => {-->
+<!--      form.addEventListener('submit', function(e) {-->
+<!--        const submitBtn = this.querySelector('input[type="submit"]');-->
+<!--        submitBtn.value = '🔄 Processing...';-->
+<!--        submitBtn.style.background = 'linear-gradient(135deg, #ffa726 0%, #ff7043 100%)';-->
+<!--      });-->
+<!--    });-->
+
+<!--    // Add hover effects to buttons-->
+<!--    document.querySelectorAll('.btn-choice').forEach(button => {-->
+<!--      button.addEventListener('mouseenter', function() {-->
+<!--        this.style.transform = 'translateY(-5px) scale(1.05) rotateX(5deg)';-->
+<!--      });-->
+
+<!--      button.addEventListener('mouseleave', function() {-->
+<!--        this.style.transform = 'translateY(0) scale(1) rotateX(0deg)';-->
+<!--      });-->
+<!--    });-->
+
+<!--    // Auto-show species section on load for demo-->
+<!--    setTimeout(() => {-->
+<!--      showSection('species');-->
+<!--    }, 2000);-->
+<!--  </script>-->
+
+
+
+<!--<section id="history">-->
+<!--  <h2>Prediction History</h2>-->
+<!--  <p>Here are your previous results:</p>-->
+<!--  <table id="historyTable">-->
+<!--    <thead>-->
+<!--      <tr>-->
+<!--        <th>Timestamp</th>-->
+<!--        <th>Image</th>-->
+<!--        <th>Result</th>-->
+<!--      </tr>-->
+<!--    </thead>-->
+
+
+
+<!--       <tbody>-->
+<!--  {% if predictions %}-->
+<!--    {% for pred in predictions %}-->
+<!--    <tr>-->
+<!--      <td>{{ pred['timestamp'] }}</td>-->
+<!--      <td>-->
+<!--        <img src="{{ pred['image_path'] }}" alt="Fish"-->
+<!--             style="width:80px; height:80px; border-radius:8px; object-fit:cover;">-->
+<!--      </td>-->
+<!--      <td>-->
+<!--        {% if pred['species'] %}-->
+<!--          <strong>🐟 {{ pred['species'] }}</strong><br>-->
+<!--          <small>Confidence: {{ '%.1f'|format(pred['confidence_species'] * 100) }}%</small>-->
+<!--        {% endif %}-->
+
+<!--        {% if pred['disease'] %}-->
+<!--          <br><strong>✅ {{ pred['disease'] }}</strong><br>-->
+<!--          <small>Confidence: {{ '%.1f'|format(pred['confidence_disease'] * 100) }}%</small>-->
+<!--        {% endif %}-->
+<!--      </td>-->
+<!--    </tr>-->
+<!--    {% endfor %}-->
+<!--  {% endif %}-->
+<!--   </tbody>-->
+
+<!--  </table>-->
+<!--</section>-->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>History - AquaVision</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      position: relative;
+      overflow-x: hidden;
+    }
+            table {
+     width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th, td {
+      border: 1px solid #004d40;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background: #006064;
+      color: white;
+    }
+
+    img.thumbnail {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+
+    /* Animated Background */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.3) 0%, transparent 50%);
+      animation: backgroundMove 20s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    @keyframes backgroundMove {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      33% { transform: translate(30px, -30px) rotate(120deg); }
+      66% { transform: translate(-20px, 20px) rotate(240deg); }
+    }
+
+    /* Floating Particles */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .particle {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 50%;
+      animation: float 15s infinite linear;
+    }
+
+    .particle:nth-child(1) { width: 4px; height: 4px; left: 10%; animation-delay: 0s; }
+    .particle:nth-child(2) { width: 6px; height: 6px; left: 20%; animation-delay: 2s; }
+    .particle:nth-child(3) { width: 3px; height: 3px; left: 30%; animation-delay: 4s; }
+    .particle:nth-child(4) { width: 5px; height: 5px; left: 40%; animation-delay: 6s; }
+    .particle:nth-child(5) { width: 4px; height: 4px; left: 50%; animation-delay: 8s; }
+    .particle:nth-child(6) { width: 7px; height: 7px; left: 60%; animation-delay: 10s; }
+    .particle:nth-child(7) { width: 3px; height: 3px; left: 70%; animation-delay: 12s; }
+    .particle:nth-child(8) { width: 5px; height: 5px; left: 80%; animation-delay: 14s; }
+    .particle:nth-child(9) { width: 4px; height: 4px; left: 90%; animation-delay: 16s; }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) translateX(0px) rotate(0deg);
+        opacity: 0;
+      }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% {
+        transform: translateY(-100vh) translateX(100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Header Styles */
+    header {
+      background: linear-gradient(135deg, rgba(0, 96, 100, 0.95) 0%, rgba(0, 77, 64, 0.95) 100%);
+      backdrop-filter: blur(10px);
+      color: white;
+      padding: 25px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+      animation: slideDown 1s ease-out;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .logo-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      animation: fadeInUp 1.2s ease-out 0.3s both;
+    }
+
+    @keyframes fadeInUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      animation: logoSpin 3s ease-in-out infinite;
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover {
+      transform: scale(1.1);
+    }
+
+    @keyframes logoSpin {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.05); }
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      background: linear-gradient(45deg, #fff, #e0f7fa, #fff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: textShimmer 3s ease-in-out infinite;
+    }
+
+    @keyframes textShimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* Navigation Styles */
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      background: linear-gradient(135deg, rgba(0, 77, 64, 0.9) 0%, rgba(0, 96, 100, 0.9) 100%);
+      backdrop-filter: blur(10px);
+      padding: 15px 0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      position: relative;
+      animation: slideIn 1s ease-out 0.5s both;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(-100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    nav a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    nav a:hover::before {
+      left: 100%;
+    }
+
+    nav a:hover, nav a.active {
+      background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Dark Mode Toggle */
+    .dark-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      z-index: 1000;
+      transition: all 0.3s ease;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(102, 126, 234, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(102, 126, 234, 0); }
+    }
+
+    .dark-toggle:hover {
+      transform: scale(1.1) rotate(180deg);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 40px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 25px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+      position: relative;
+      z-index: 10;
+      animation: containerFadeIn 1.5s ease-out 0.8s both;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    @keyframes containerFadeIn {
+      from { transform: translateY(50px) scale(0.9); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .page-title {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-align: center;
+      animation: titleBounce 2s ease-in-out infinite;
+    }
+
+    @keyframes titleBounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-10px); }
+      60% { transform: translateY(-5px); }
+    }
+
+    .page-subtitle {
+      font-size: 1.2rem;
+      color: #666;
+      text-align: center;
+      margin-bottom: 40px;
+      animation: fadeIn 2s ease-out 1s both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Search Bar Styles */
+    .search-container {
+      margin-bottom: 30px;
+      text-align: center;
+      animation: searchSlideIn 1s ease-out 1.2s both;
+    }
+
+    @keyframes searchSlideIn {
+      from { transform: translateY(-20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .search-input {
+      width: 100%;
+      max-width: 400px;
+      padding: 15px 20px;
+      padding-left: 50px;
+      border: 2px solid rgba(102, 126, 234, 0.3);
+      border-radius: 50px;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.9);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+      transform: scale(1.02);
+    }
+
+    .search-container {
+      position: relative;
+    }
+
+    .search-container::before {
+      content: '\f002';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-180px, -50%);
+      color: #667eea;
+      font-size: 1.2rem;
+      z-index: 10;
+    }
+
+    /* Table Styles */
+    .table-container {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      animation: tableSlideUp 1s ease-out 1.5s both;
+      border: 1px solid rgba(102, 126, 234, 0.2);
+    }
+
+    @keyframes tableSlideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1rem;
+    }
+
+    .history-table thead {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .history-table th {
+      padding: 20px 15px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border: none;
+      position: relative;
+    }
+
+    .history-table th:first-child {
+      border-radius: 20px 0 0 0;
+    }
+
+    .history-table th:last-child {
+      border-radius: 0 20px 0 0;
+    }
+
+    .history-table th::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+    }
+
+    .history-table td {
+      padding: 20px 15px;
+      border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+      transition: all 0.3s ease;
+      vertical-align: middle;
+    }
+
+    .history-table tbody tr {
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .history-table tbody tr::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(102, 126, 234, 0.1), transparent);
+      transition: width 0.3s ease;
+    }
+
+    .history-table tbody tr:hover::before {
+      width: 100%;
+    }
+
+    .history-table tbody tr:hover {
+      background: rgba(102, 126, 234, 0.05);
+      transform: translateX(5px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .history-table tbody tr:nth-child(even) {
+      background: rgba(102, 126, 234, 0.02);
+    }
+
+    /* Image Thumbnail Styles */
+    .fish-thumbnail {
+      width: 80px;
+      height: 80px;
+      border-radius: 15px;
+      object-fit: cover;
+      border: 3px solid rgba(102, 126, 234, 0.3);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .fish-thumbnail:hover {
+      transform: scale(1.1);
+      border-color: #667eea;
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    /* Result Content Styles */
+    .result-content {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .species-result {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: linear-gradient(135deg, #e6f7ff 0%, #bae7ff 100%);
+      border-radius: 20px;
+      border: 1px solid #91d5ff;
+    }
+
+    .disease-result {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: linear-gradient(135deg, #f6ffed 0%, #d9f7be 100%);
+      border-radius: 20px;
+      border: 1px solid #b7eb8f;
+    }
+
+    .species-name, .disease-name {
+      font-weight: 600;
+      color: #0050b3;
+    }
+
+    .disease-name {
+      color: #389e0d;
+    }
+
+    .confidence {
+      font-size: 0.9rem;
+      color: #666;
+      background: rgba(255, 255, 255, 0.7);
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-weight: 500;
+    }
+
+    .timestamp {
+      color: #666;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #666;
+    }
+
+    .empty-state i {
+      font-size: 4rem;
+      color: #bbb;
+      margin-bottom: 20px;
+    }
+
+    .empty-state h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      color: #888;
+    }
+
+    .empty-state p {
+      font-size: 1.1rem;
+      color: #999;
+    }
+
+    /* Actions Column */
+    .actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .action-btn {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .view-btn {
+      background: linear-gradient(45deg, #4ecdc4, #52c41a);
+      color: white;
+    }
+
+    .delete-btn {
+      background: linear-gradient(45deg, #ff6b6b, #ff4757);
+      color: white;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .container {
+        margin: 20px;
+        padding: 20px;
+      }
+
+      .history-table {
+        font-size: 0.9rem;
+      }
+
+      .history-table th,
+      .history-table td {
+        padding: 12px 8px;
+      }
+
+      .fish-thumbnail {
+        width: 60px;
+        height: 60px;
+      }
+
+      .result-content {
+        gap: 5px;
+      }
+
+      .species-result,
+      .disease-result {
+        padding: 6px 8px;
+        font-size: 0.9rem;
+      }
+
+      .actions {
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .action-btn {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+      }
+    }
+
+    /* Dark Mode */
+    .dark {
+      background: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 100%);
+      color: #eee;
+    }
+
+    .dark .container {
+      background: rgba(30, 30, 30, 0.95);
+      color: #eee;
+    }
+
+    .dark .table-container {
+      background: rgba(40, 40, 40, 0.9);
+    }
+
+    .dark .history-table td {
+      border-bottom-color: rgba(102, 126, 234, 0.3);
+    }
+
+    .dark .history-table tbody tr:nth-child(even) {
+      background: rgba(102, 126, 234, 0.1);
+    }
+
+    .dark .search-input {
+      background: rgba(50, 50, 50, 0.9);
+      color: #eee;
+      border-color: rgba(102, 126, 234, 0.5);
+    }
+
+    .dark .page-subtitle,
+    .dark .timestamp,
+    .dark .confidence {
+      color: #ccc;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Floating Particles -->
+  <div class="particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <header>
+    <div class="logo-title">
+      <div class="logo">
+        <i class="fas fa-fish" style="font-size: 2rem; color: #4ecdc4;"></i>
+      </div>
+      <h1>AquaVision : AI-Powered Fish Species Detection and Disease Analysis</h1>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="/"><i class="fas fa-home"></i> Home</a>
+    <a href="/about"><i class="fas fa-info-circle"></i> About</a>
+    <a href="/upload"><i class="fas fa-upload"></i> Upload</a>
+    <a href="/history" class="active"><i class="fas fa-history"></i> History</a>
+    <a href="/contact"><i class="fas fa-envelope"></i> Contact</a>
+  </nav>
+
+  <!-- Dark Mode Toggle -->
+  <button class="dark-toggle" onclick="toggleDark()">
+    <i class="fas fa-moon"></i>
+  </button>
+
+  <div class="container">
+    <h1 class="page-title"><i class="fas fa-history"></i> Prediction History</h1>
+    <p class="page-subtitle">Review your previous fish species and disease analysis results</p>
+
+    <!-- Search Bar -->
+    <div class="search-container">
+      <input type="text" class="search-input" placeholder="Search species or disease..." onkeyup="filterTable(this.value)">
+    </div>
+
+    <!-- History Table -->
+    <div class="table-container">
+<!--      <table class="history-table" id="historyTable">-->
+<!--        <thead>-->
+<!--          <tr>-->
+<!--            <th><i class="fas fa-calendar"></i> Date & Time</th>-->
+<!--            <th><i class="fas fa-image"></i> Image</th>-->
+<!--            <th><i class="fas fa-fish"></i> Species</th>-->
+<!--            <th><i class="fas fa-shield-virus"></i> Disease Status</th>-->
+<!--            <th><i class="fas fa-cog"></i> Actions</th>-->
+<!--          </tr>-->
+<!--        </thead>-->
+<!--        <tbody>-->
+<!--          &lt;!&ndash; Sample Data Row 1 &ndash;&gt;-->
+<!--          <tr>-->
+<!--            <td class="timestamp">2025-01-15 14:30:25</td>-->
+<!--            <td>-->
+<!--              <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=150&h=150&fit=crop&crop=center"-->
+<!--                   alt="Fish" class="fish-thumbnail" onclick="viewImage(this.src)">-->
+<!--            </td>-->
+<!--            <td>-->
+<!--              <div class="result-content">-->
+<!--                <div class="species-result">-->
+<!--                  <span class="species-name">🐟 Goldfish</span>-->
+<!--                  <span class="confidence">95.2%</span>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--            </td>-->
+<!--            <td>-->
+<!--              <div class="result-content">-->
+<!--                <div class="disease-result">-->
+<!--                  <span class="disease-name">✅ Healthy</span>-->
+<!--                  <span class="confidence">92.8%</span>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--            </td>-->
+<!--            <td>-->
+<!--              <div class="actions">-->
+<!--                <button class="action-btn view-btn" onclick="viewDetails(1)">-->
+<!--                  <i class="fas fa-eye"></i> View-->
+<!--                </button>-->
+<!--                <button class="action-btn delete-btn" onclick="deleteRecord(1)">-->
+<!--                  <i class="fas fa-trash"></i> Delete-->
+<!--                </button>-->
+<!--              </div>-->
+<!--            </td>-->
+<!--          </tr>-->
+
+<!--          &lt;!&ndash; Sample Data Row 2 &ndash;&gt;-->
+<!--          <tr>-->
+<!--            <td class="timestamp">2025-01-15 13:45:12</td>-->
+<!--            <td>-->
+<!--              <img src="https://images.unsplash.com/photo-1535591273668-578e31182c4f?w=150&h=150&fit=crop&crop=center"-->
+<!--                   alt="Fish" class="fish-thumbnail" onclick="viewImage(this.src)">-->
+<!--            </td>-->
+<!--            <td>-->
+<!--              <div class="result-content">-->
+<!--                <div class="species-result">-->
+<!--                  <span class="species-name">🐠 Betta Fish</span>-->
+<!--                  <span class="confidence">88.7%</span>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--            </td>-->
+<!--            <td>-->
+<!--              <div class="result-content">-->
+<!--                <div class="disease-result">-->
+<!--                  <span class="disease-name">⚠️ Fin Rot</span>-->
+<!--                  <span class="confidence">76.3%</span>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--            </td>-->
+<!--            <td>-->
+<!--              <div class="actions">-->
+<!--                <button class="action-btn view-btn" onclick="viewDetails(2)">-->
+<!--                  <i class="fas fa-eye"></i> View-->
+<!--                </button>-->
+<!--                <button class="action-btn delete-btn" onclick="deleteRecord(2)">-->
+<!--                  <i class="fas fa-trash"></i> Delete-->
+<!--                </button>-->
+<!--              </div>-->
+<!--            </td>-->
+<!--          </tr>-->
+
+<!--          &lt;!&ndash; Sample Data Row 3 &ndash;&gt;-->
+<!--          <tr>-->
+<!--            <td class="timestamp">2025-01-14 16:22:33</td>-->
+<!--            <td>-->
+<!--              <img src="https://images.unsplash.com/photo-1583212292454-1fe6229603b7?w=150&h=150&fit=crop&crop=center"-->
+<!--                   alt="Fish" class="fish-thumbnail" onclick="viewImage(this.src)">-->
+<!--            </td>-->
+<!--            <td>-->
+<!--              <div class="result-content">-->
+<!--                <div class="species-result">-->
+<!--                  <span class="species-name">🐡 Angelfish</span>-->
+<!--                  <span class="confidence">91.4%</span>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--            </td>-->
+<!--            <td>-->
+<!--              <div class="result-content">-->
+<!--                <div class="disease-result">-->
+<!--                  <span class="disease-name">✅ Healthy</span>-->
+<!--                  <span class="confidence">89.1%</span>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--            </td>-->
+<!--            <td>-->
+<!--              <div class="actions">-->
+<!--                <button class="action-btn view-btn" onclick="viewDetails(3)">-->
+<!--                  <i class="fas fa-eye"></i> View-->
+<!--                </button>-->
+<!--                <button class="action-btn delete-btn" onclick="deleteRecord(3)">-->
+<!--                  <i class="fas fa-trash"></i> Delete-->
+<!--                </button>-->
+<!--              </div>-->
+<!--            </td>-->
+<!--          </tr>-->
+
+<!--          &lt;!&ndash; Sample Data Row 4 &ndash;&gt;-->
+<!--          <tr>-->
+<!--            <td class="timestamp">2025-01-14 11:15:44</td>-->
+<!--            <td>-->
+<!--              <img src="https://images.unsplash.com/photo-1524704654690-b56c05c78a00?w=150&h=150&fit=crop&crop=center"-->
+<!--                   alt="Fish" class="fish-thumbnail" onclick="viewImage(this.src)">-->
+<!--            </td>-->
+<!--            <td>-->
+<!--              <div class="result-content">-->
+<!--                <div class="species-result">-->
+<!--                  <span class="species-name">🐟 Clownfish</span>-->
+<!--                  <span class="confidence">96.8%</span>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--            </td>-->
+<!--            <td>-->
+<!--              <div class="result-content">-->
+<!--                <div class="disease-result">-->
+<!--                  <span class="disease-name">🔴 White Spot</span>-->
+<!--                  <span class="confidence">84.2%</span>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--            </td>-->
+<!--            <td>-->
+<!--              <div class="actions">-->
+<!--                <button class="action-btn view-btn" onclick="viewDetails(4)">-->
+<!--                  <i class="fas fa-eye"></i> View-->
+<!--                </button>-->
+<!--                <button class="action-btn delete-btn" onclick="deleteRecord(4)">-->
+<!--                  <i class="fas fa-trash"></i> Delete-->
+<!--                </button>-->
+<!--              </div>-->
+<!--            </td>-->
+<!--          </tr>-->
+
+<!--          &lt;!&ndash; Sample Data Row 5 &ndash;&gt;-->
+<!--          <tr>-->
+<!--            <td class="timestamp">2025-01-13 09:30:17</td>-->
+<!--            <td>-->
+<!--              <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=150&h=150&fit=crop&crop=center"-->
+<!--                   alt="Fish" class="fish-thumbnail" onclick="viewImage(this.src)">-->
+<!--            </td>-->
+<!--            <td>-->
+<!--              <div class="result-content">-->
+<!--                <div class="species-result">-->
+<!--                  <span class="species-name">🐠 Guppy</span>-->
+<!--                  <span class="confidence">93.5%</span>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--            </td>-->
+<!--            <td>-->
+<!--              <div class="result-content">-->
+<!--                <div class="disease-result">-->
+<!--                  <span class="disease-name">✅ Healthy</span>-->
+<!--                  <span class="confidence">97.2%</span>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--            </td>-->
+<!--            <td>-->
+<!--              <div class="actions">-->
+<!--                <button class="action-btn view-btn" onclick="viewDetails(5)">-->
+<!--                  <i class="fas fa-eye"></i> View-->
+<!--                </button>-->
+<!--                <button class="action-btn delete-btn" onclick="deleteRecord(5)">-->
+<!--                  <i class="fas fa-trash"></i> Delete-->
+<!--                </button>-->
+<!--              </div>-->
+<!--            </td>-->
+<!--          </tr>-->
+<!--        </tbody>-->
+<!--      </table>-->
+      <table id="historyTable">
+    <thead>
+      <tr>
+        <th>Timestamp</th>
+        <th>Image</th>
+        <th>Result</th>
+      </tr>
+    </thead>
+
+
+
+       <tbody>
+  {% if predictions %}
+    {% for pred in predictions %}
+    <tr>
+      <td>{{ pred['timestamp'] }}</td>
+      <td>
+        <img src="{{ pred['image_path'] }}" alt="Fish"
+             style="width:80px; height:80px; border-radius:8px; object-fit:cover;">
+      </td>
+      <td>
+        {% if pred['species'] %}
+          <strong>🐟 {{ pred['species'] }}</strong><br>
+<!--          <small>Confidence: {{ '%.1f'|format(pred['confidence_species'] * 100) }}%</small>-->
+        {% endif %}
+
+        {% if pred['disease'] %}
+          <br><strong>✅ {{ pred['disease'] }}</strong><br>
+<!--          <small>Confidence: {{ '%.1f'|format(pred['confidence_disease'] * 100) }}%</small>-->
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  {% endif %}
+   </tbody>
+
+  </table>
+
+      <!-- Empty State (hidden by default, shown when no results) -->
+      <div class="empty-state" id="emptyState" style="display: none;">
+        <i class="fas fa-fish"></i>
+        <h3>No Records Found</h3>
+        <p>No prediction history matches your search criteria.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for Image Viewing -->
+  <div id="imageModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; justify-content: center; align-items: center;">
+    <div style="position: relative; max-width: 80%; max-height: 80%;">
+      <img id="modalImage" style="max-width: 100%; max-height: 100%; border-radius: 15px;">
+      <button onclick="closeImageModal()" style="position: absolute; top: -10px; right: -10px; background: #ff6b6b; color: white; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 1.2rem;">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function filterTable(query) {
+      const table = document.getElementById('historyTable');
+      const rows = table.querySelectorAll('tbody tr');
+      const emptyState = document.getElementById('emptyState');
+      let visibleRows = 0;
+
+      if (!query.trim()) {
+        rows.forEach(row => {
+          row.style.display = '';
+          row.style.animation = 'fadeIn 0.3s ease-out';
+        });
+        emptyState.style.display = 'none';
+        return;
+      }
+
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        if (text.includes(query.toLowerCase())) {
+          row.style.display = '';
+          row.style.animation = 'fadeIn 0.3s ease-out';
+          visibleRows++;
+        } else {
+          row.style.display = 'none';
+        }
+      });
+
+      if (visibleRows === 0) {
+        emptyState.style.display = 'block';
+      } else {
+        emptyState.style.display = 'none';
+      }
+    }
+
+    function viewImage(src) {
+      const modal = document.getElementById('imageModal');
+      const modalImg = document.getElementById('modalImage');
+      modalImg.src = src;
+      modal.style.display = 'flex';
+      modal.style.animation = 'fadeIn 0.3s ease-out';
+    }
+
+    function closeImageModal() {
+      const modal = document.getElementById('imageModal');
+      modal.style.animation = 'fadeOut 0.3s ease-out';
+      setTimeout(() => {
+        modal.style.display = 'none';
+      }, 300);
+    }
+
+    function viewDetails(id) {
+      alert(`Viewing details for record ${id}`);
+      // You can implement actual detail view functionality here
+    }
+
+    function deleteRecord(id) {
+      if (confirm(`Are you sure you want to delete record ${id}?`)) {
+        // Find and remove the row
+        const rows = document.querySelectorAll('#historyTable tbody tr');
+        if (rows[id - 1]) {
+          rows[id - 1].style.animation = 'slideOut 0.3s ease-out';
+          setTimeout(() => {
+            rows[id - 1].remove();
+          }, 300);
+        }
+        alert(`Record ${id} deleted successfully`);
+      }
+    }
+
+    function toggleDark() {
+      document.body.classList.toggle('dark');
+      const icon = document.querySelector('.dark-toggle i');
+      if (document.body.classList.contains('dark')) {
+        icon.className = 'fas fa-sun';
+      } else {
+        icon.className = 'fas fa-moon';
+      }
+    }
+
+    // Add some interactive effects
+    document.addEventListener('mousemove', (e) => {
+      const particles = document.querySelectorAll('.particle');
+      particles.forEach((particle, index) => {
+        const speed = (index + 1) * 0.01;
+        const x = (window.innerWidth - e.pageX * speed) / 100;
+        const y = (window.innerHeight - e.pageY * speed) / 100;
+        particle.style.transform = `translate(${x}px, ${y}px)`;
+      });
+    });
+
+    // Close modal when clicking outside
+    document.getElementById('imageModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeImageModal();
+      }
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeImageModal();
+      }
+      if (e.ctrlKey && e.key === 'f') {
+        e.preventDefault();
+        document.querySelector('.search-input').focus();
+      }
+    });
+
+    // Add animation styles
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes slideOut {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(-100%); opacity: 0; }
+      }
+
+      @keyframes fadeOut {
+        from { opacity: 1; }
+        to { opacity: 0; }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+
+</body>
+</html>

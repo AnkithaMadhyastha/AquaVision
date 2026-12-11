@@ -1,0 +1,24 @@
+{
+    "model": "MobileNetV2",
+    "task": "fish_disease_classification_3class",
+    "classes": [
+        "Bacterial",
+        "Fungal",
+        "Healthy"
+    ],
+    "class_indices": {
+        "Bacterial": 0,
+        "Fungal": 1,
+        "Healthy": 2
+    },
+    "train_samples": 60245,
+    "val_samples": 1491,
+    "test_samples": 866,
+    "final_test_accuracy": 0.9781,
+    "final_test_loss": 0.0,
+    "epochs_trained": 12,
+    "batch_size": 32,
+    "learning_rate": 0.0001,
+    "augmentation": "rotation=15, zoom=0.2, brightness=[0.7,1.3]",
+    "loss_function": "focal_loss(gamma=2.0, alpha=0.8)"
+}

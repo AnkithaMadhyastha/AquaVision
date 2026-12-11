@@ -1,0 +1,1103 @@
+
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--  <meta charset="UTF-8">-->
+<!--  <title>Upload - AquaVision</title>-->
+
+<!--  <style>-->
+<!--    /* body {-->
+<!--      font-family: Arial, sans-serif;-->
+<!--      margin: 0;-->
+<!--      padding: 0;-->
+<!--      background: #e0f7fa;-->
+<!--      color: #004d40;-->
+<!--    }-->
+
+<!--    header {-->
+<!--      background: #006064;-->
+<!--      color: white;-->
+<!--      padding: 20px;-->
+<!--      text-align: center;-->
+<!--    } */-->
+<!--body {-->
+<!--    font-family: Arial, sans-serif;-->
+<!--    margin: 0;-->
+<!--    padding: 0;-->
+<!--    /* Add a background image for the whole page */-->
+<!--    background: url('{{ url_for("static", filename="f1.jpg") }}') no-repeat center center fixed;-->
+<!--    background-size: cover; /* make it cover the entire screen */-->
+<!--&lt;!&ndash;    color: #004d40;&ndash;&gt;-->
+<!--color:white;-->
+<!--text-align:center;-->
+<!--  }-->
+
+<!--  header {-->
+<!--    background: rgba(0,96,100,0.8); /* semi-transparent so background shows through */-->
+<!--    color: white;-->
+<!--    padding: 20px;-->
+<!--    text-align: center;-->
+<!--  }-->
+<!--    .logo-title {-->
+<!--      display: flex;-->
+<!--      align-items: center;-->
+<!--      justify-content: center;-->
+<!--      gap: 15px;-->
+<!--    }-->
+
+<!--    .logo {-->
+<!--      width: 50px;-->
+<!--      height: 50px;-->
+<!--    }-->
+
+<!--    nav {-->
+<!--      display: flex;-->
+<!--      justify-content: center;-->
+<!--      gap: 20px;-->
+<!--      background: #004d40;-->
+<!--      padding: 10px 0;-->
+<!--    }-->
+
+<!--    nav a {-->
+<!--      color: white;-->
+<!--      text-decoration: none;-->
+<!--      font-weight: bold;-->
+<!--    }-->
+
+<!--    nav a.active {-->
+<!--      text-decoration: underline;-->
+<!--    }-->
+
+<!--    section#upload {-->
+<!--      max-width: 700px;-->
+<!--      margin: 40px auto;-->
+<!--      padding: 20px;-->
+<!--      background: white;-->
+<!--      border-radius: 15px;-->
+<!--      box-shadow: 0 0 20px rgba(0,0,0,0.2);-->
+<!--      text-align: center;-->
+<!--    }-->
+
+<!--    h1 {-->
+<!--      margin-bottom: 20px;-->
+<!--    }-->
+
+<!--    .btn-container {-->
+<!--      margin-bottom: 20px;-->
+<!--    }-->
+
+<!--    .btn-choice {-->
+<!--      padding: 10px 20px;-->
+<!--      margin: 0 10px;-->
+<!--      background: #006064;-->
+<!--      color: white;-->
+<!--      border: none;-->
+<!--      border-radius: 5px;-->
+<!--      cursor: pointer;-->
+<!--      font-size: 16px;-->
+<!--    }-->
+
+<!--    .btn-choice:hover {-->
+<!--      background: #004d40;-->
+<!--    }-->
+
+<!--    .upload-box {-->
+<!--      margin-top: 20px;-->
+<!--    }-->
+
+<!--    .preview {-->
+<!--      display: block;-->
+<!--      margin: 20px auto;-->
+<!--      width: 250px;-->
+<!--      height: 250px;-->
+<!--      object-fit: cover;-->
+<!--      border-radius: 10px;-->
+<!--      border: 1px solid #004d40;-->
+<!--    }-->
+
+<!--    .result {-->
+<!--      margin: 15px 0;-->
+<!--      font-weight: bold;-->
+<!--      color: white;-->
+<!--    }-->
+
+<!--    .upload-box button {-->
+<!--      padding: 10px 20px;-->
+<!--      background: #004d40;-->
+<!--      color: white;-->
+<!--      border: none;-->
+<!--      border-radius: 5px;-->
+<!--      cursor: pointer;-->
+<!--      font-size: 16px;-->
+<!--    }-->
+
+<!--    .upload-box button:hover {-->
+<!--      background: #002f2f;-->
+<!--    }-->
+
+<!--    footer {-->
+<!--      text-align: center;-->
+<!--      padding: 20px;-->
+<!--      background: #006064;-->
+<!--      color: white;-->
+<!--      margin-top: 40px;-->
+<!--    }-->
+<!--  </style>-->
+
+<!--  <script>-->
+<!--  function toggleDark() {-->
+<!--    document.body.classList.toggle('dark');-->
+<!--  }-->
+<!--</script>-->
+<!--<style>-->
+<!--  .dark { background: #111; color: #eee; }-->
+<!--  .dark .container { background: #222; }-->
+<!--</style>-->
+<!--</head>-->
+
+
+<!--  <header>-->
+<!--    <div class="logo-title">-->
+<!--      <img src="{{ url_for('static', filename='Logo.jpg') }}" alt="Logo" class="logo">-->
+<!--      <h1>AquaVision : AI-Powered Fish Species Detection and Disease Analysis</h1>-->
+<!--    </div>-->
+<!--  </header>-->
+
+<!--  &lt;!&ndash; Navigation &ndash;&gt;-->
+<!--  <nav>-->
+<!--    <a href="{{ url_for('home') }}">Home</a>-->
+<!--    <a href="{{ url_for('about') }}">About</a>-->
+<!--    <a href="{{ url_for('upload') }}" class="active">Upload</a>-->
+<!--    <a href="{{ url_for('history') }}">History</a>-->
+<!--    <a href="{{ url_for('contact') }}">Contact</a>-->
+<!--    <button onclick="toggleDark()" class="fixed top-4 right-4 bg-gray-800 text-white p-2 rounded">🌓</button>-->
+<!--  </nav>-->
+
+<!--  &lt;!&ndash; Main Container &ndash;&gt;-->
+<!--  <div class="container">-->
+<!--    <h1>🐟 AquaVision Classifier</h1>-->
+<!--    <p>Upload a fish image to analyze species or detect disease.</p>-->
+
+<!--    &lt;!&ndash; Button Choice &ndash;&gt;-->
+<!--    <div class="btn-container">-->
+<!--      <button class="btn-choice" onclick="showSection('species')">🔍 Identify Species</button>-->
+<!--      <button class="btn-choice" onclick="showSection('disease')">🦠 Detect Disease</button>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; Species Form &ndash;&gt;-->
+<!--    <div id="species-section" class="upload-section" style="display:none;">-->
+<!--      <h2>🐟 Species Identification</h2>-->
+<!--      <form method="POST" enctype="multipart/form-data">-->
+<!--        <input type="hidden" name="task" value="species">-->
+<!--        <input type="file" name="image" accept="image/*" required>-->
+<!--        <br><br>-->
+<!--        <input type="submit" value="Upload & Identify Species">-->
+<!--      </form>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; Disease Form &ndash;&gt;-->
+<!--    <div id="disease-section" class="upload-section" style="display:none;">-->
+<!--      <h2>🦠 Disease Detection</h2>-->
+<!--      <form method="POST" enctype="multipart/form-data">-->
+<!--        <input type="hidden" name="task" value="disease">-->
+<!--        <input type="file" name="image" accept="image/*" required>-->
+<!--        <br><br>-->
+<!--        <input type="submit" value="Upload & Detect Disease">-->
+<!--      </form>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; Show result &ndash;&gt;-->
+<!--    {% if result %}-->
+<!--      <div class="result" style="background: #004d40; color: white; padding: 15px; border-radius: 8px; margin-top: 20px;">-->
+<!--        <h3>🔍 Analysis Result</h3>-->
+
+<!--        {% if result.error %}-->
+<!--          {% if 'Not a fish' in result.error %}-->
+<!--            <div style="background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px; border-radius: 6px; color: #856404; margin: 10px 0;">-->
+<!--              <h4 style="margin: 0; color: #856404;">⚠️ Not a Fish</h4>-->
+<!--              <p style="margin: 8px 0;">Please upload an image of a real fish for analysis.</p>-->
+<!--              <small>Tip: Avoid cartoons, drawings, or unrelated objects.</small>-->
+<!--            </div>-->
+<!--          {% else %}-->
+<!--            <p style="color: #d9534f; margin: 10px 0;">❌ {{ result.error }}</p>-->
+<!--          {% endif %}-->
+<!--        {% else %}-->
+<!--          {% if request.form.get('task') == 'species' %}-->
+<!--            <p><strong>🐟 Species:</strong> {{ result.species.class }}</p>-->
+<!--          {% elif request.form.get('task') == 'disease' %}-->
+<!--            <p><strong>✅ Disease:</strong> {{ result.disease.class }}</p>-->
+<!--          {% endif %}-->
+
+<!--          {% if uploaded_image %}-->
+<!--            <img src="{{ uploaded_image }}" alt="Uploaded Fish" style="max-width:100%; border-radius:8px; margin-top:15px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">-->
+<!--          {% endif %}-->
+<!--        {% endif %}-->
+<!--      </div>-->
+
+<!--      &lt;!&ndash; ✅ Species Info Panel &ndash;&gt;-->
+<!--      {% if not result.error and request.form.get('task') == 'species' and result.species and result.species.class in SPECIES_INFO %}-->
+<!--      <div style="background: #e6f7ff; border: 1px solid #91d5ff; border-radius: 8px; padding: 16px; margin: 20px 0; color: #01110e;">-->
+<!--        <h3 style="margin: 0 0 10px; color: #0050b3;">📘 About {{ SPECIES_INFO[result.species.class]['Common Name'] }}</h3>-->
+<!--        <p><strong>Scientific Name:</strong> {{ SPECIES_INFO[result.species.class]['Scientific Name'] }}</p>-->
+<!--        <p><strong>Family:</strong> {{ SPECIES_INFO[result.species.class]['Family'] }}</p>-->
+<!--        <p>{{ SPECIES_INFO[result.species.class]['Notes'] }}</p>-->
+<!--        <a href="/download_pdf?result=species&name={{ result.species.class }}" class="download-btn">📥 Download PDF</a>-->
+<!--      </div>-->
+<!--      {% endif %}-->
+
+<!--      &lt;!&ndash; ✅ Disease Info Panel &ndash;&gt;-->
+<!--      {% if not result.error and request.form.get('task') == 'disease' and result.disease and result.disease.class in DISEASE_INFO %}-->
+<!--      <div style="background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 8px; padding: 16px; margin: 20px 0; color: #721c24;">-->
+<!--        <h3 style="margin: 0 0 10px; color: #721c24;">⚠️ {{ result.disease.class }} - Disease Information</h3>-->
+<!--        <p><strong>Description:</strong> {{ DISEASE_INFO[result.disease.class]['Description'] }}</p>-->
+<!--        <p><strong>Symptoms:</strong> {{ DISEASE_INFO[result.disease.class]['Symptoms'] }}</p>-->
+<!--        <p><strong>Precautions:</strong> {{ DISEASE_INFO[result.disease.class]['Precautions'] }}</p>-->
+<!--        <a href="/download_pdf?result=disease&name={{ result.disease.class }}" class="download-btn">📥 Download PDF</a>-->
+<!--      </div>-->
+<!--      {% endif %}-->
+<!--    {% endif %}-->
+<!--  </div>-->
+
+<!--  <footer>-->
+<!--    &copy; 2025 AquaVision. All rights reserved.-->
+<!--  </footer>-->
+
+<!--  &lt;!&ndash; JavaScript to Toggle Sections &ndash;&gt;-->
+<!--  <script>-->
+<!--    function showSection(type) {-->
+<!--      document.getElementById('species-section').style.display = 'none';-->
+<!--      document.getElementById('disease-section').style.display = 'none';-->
+<!--      document.getElementById(type + '-section').style.display = 'block';-->
+<!--    }-->
+<!--  </script>-->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload - AquaVision</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Animated Background */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.3) 0%, transparent 50%);
+      animation: backgroundMove 20s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    @keyframes backgroundMove {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      33% { transform: translate(30px, -30px) rotate(120deg); }
+      66% { transform: translate(-20px, 20px) rotate(240deg); }
+    }
+
+    /* Floating Particles */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .particle {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 50%;
+      animation: float 15s infinite linear;
+    }
+
+    .particle:nth-child(1) { width: 4px; height: 4px; left: 10%; animation-delay: 0s; }
+    .particle:nth-child(2) { width: 6px; height: 6px; left: 20%; animation-delay: 2s; }
+    .particle:nth-child(3) { width: 3px; height: 3px; left: 30%; animation-delay: 4s; }
+    .particle:nth-child(4) { width: 5px; height: 5px; left: 40%; animation-delay: 6s; }
+    .particle:nth-child(5) { width: 4px; height: 4px; left: 50%; animation-delay: 8s; }
+    .particle:nth-child(6) { width: 7px; height: 7px; left: 60%; animation-delay: 10s; }
+    .particle:nth-child(7) { width: 3px; height: 3px; left: 70%; animation-delay: 12s; }
+    .particle:nth-child(8) { width: 5px; height: 5px; left: 80%; animation-delay: 14s; }
+    .particle:nth-child(9) { width: 4px; height: 4px; left: 90%; animation-delay: 16s; }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) translateX(0px) rotate(0deg);
+        opacity: 0;
+      }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% {
+        transform: translateY(-100vh) translateX(100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Header Styles */
+    header {
+      background: linear-gradient(135deg, rgba(0, 96, 100, 0.95) 0%, rgba(0, 77, 64, 0.95) 100%);
+      backdrop-filter: blur(10px);
+      color: white;
+      padding: 25px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+      animation: slideDown 1s ease-out;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .logo-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      animation: fadeInUp 1.2s ease-out 0.3s both;
+    }
+
+    @keyframes fadeInUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      animation: logoSpin 3s ease-in-out infinite;
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover {
+      transform: scale(1.1);
+    }
+
+    @keyframes logoSpin {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.05); }
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      background: linear-gradient(45deg, #fff, #e0f7fa, #fff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: textShimmer 3s ease-in-out infinite;
+    }
+
+    @keyframes textShimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* Navigation Styles */
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      background: linear-gradient(135deg, rgba(0, 77, 64, 0.9) 0%, rgba(0, 96, 100, 0.9) 100%);
+      backdrop-filter: blur(10px);
+      padding: 15px 0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      position: relative;
+      animation: slideIn 1s ease-out 0.5s both;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(-100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    nav a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    nav a:hover::before {
+      left: 100%;
+    }
+
+    nav a:hover, nav a.active {
+      background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Dark Mode Toggle */
+    .dark-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      z-index: 1000;
+      transition: all 0.3s ease;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(102, 126, 234, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(102, 126, 234, 0); }
+    }
+
+    .dark-toggle:hover {
+      transform: scale(1.1) rotate(180deg);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 40px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 25px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      position: relative;
+      z-index: 10;
+      animation: containerFadeIn 1.5s ease-out 0.8s both;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    @keyframes containerFadeIn {
+      from { transform: translateY(50px) scale(0.9); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .container h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: titleBounce 2s ease-in-out infinite;
+    }
+
+    @keyframes titleBounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-10px); }
+      60% { transform: translateY(-5px); }
+    }
+
+    .container p {
+      font-size: 1.2rem;
+      color: #666;
+      margin-bottom: 40px;
+      animation: fadeIn 2s ease-out 1s both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Button Container */
+    .btn-container {
+      margin-bottom: 40px;
+      animation: buttonsSlideUp 1.5s ease-out 1.2s both;
+    }
+
+    @keyframes buttonsSlideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .btn-choice {
+      padding: 18px 36px;
+      margin: 0 15px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .btn-choice::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      transition: width 0.6s, height 0.6s;
+      transform: translate(-50%, -50%);
+    }
+
+    .btn-choice:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .btn-choice:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-choice:active {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    /* Upload Sections */
+    .upload-section {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+      padding: 40px;
+      border-radius: 20px;
+      margin: 30px 0;
+      border: 2px dashed rgba(102, 126, 234, 0.3);
+      transition: all 0.3s ease;
+      animation: sectionFadeIn 0.8s ease-out;
+    }
+
+    @keyframes sectionFadeIn {
+      from { transform: scale(0.9) rotateX(10deg); opacity: 0; }
+      to { transform: scale(1) rotateX(0deg); opacity: 1; }
+    }
+
+    .upload-section:hover {
+      border-color: rgba(102, 126, 234, 0.6);
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%);
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    }
+
+    .upload-section h2 {
+      font-size: 2rem;
+      margin-bottom: 30px;
+      color: #667eea;
+      animation: headingPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes headingPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+
+    /* Form Styles */
+    input[type="file"] {
+      margin: 20px 0;
+      padding: 15px;
+      border: 2px solid rgba(102, 126, 234, 0.3);
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.9);
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    input[type="file"]:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+    }
+
+    input[type="submit"] {
+      padding: 18px 40px;
+      background: linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 100%);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 20px;
+    }
+
+    input[type="submit"]:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 15px 35px rgba(255, 107, 107, 0.4);
+    }
+
+    /* Result Styles */
+    .result {
+      background: linear-gradient(135deg, rgba(0, 77, 64, 0.9) 0%, rgba(0, 96, 100, 0.9) 100%);
+      color: white;
+      padding: 30px;
+      border-radius: 20px;
+      margin-top: 30px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      animation: resultSlideIn 0.8s ease-out;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    @keyframes resultSlideIn {
+      from { transform: translateX(-100px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .result h3 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      animation: resultTitleGlow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes resultTitleGlow {
+      from { text-shadow: 0 0 5px rgba(255, 255, 255, 0.5); }
+      to { text-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 0 0 30px rgba(255, 255, 255, 0.6); }
+    }
+
+    .result img {
+      max-width: 100%;
+      border-radius: 15px;
+      margin-top: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .result img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Info Panels */
+    .info-panel {
+      border-radius: 15px;
+      padding: 25px;
+      margin: 30px 0;
+      position: relative;
+      overflow: hidden;
+      animation: panelSlideIn 1s ease-out;
+    }
+
+    @keyframes panelSlideIn {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .species-info {
+      background: linear-gradient(135deg, #e6f7ff 0%, #bae7ff 100%);
+      border: 2px solid #91d5ff;
+      color: #0050b3;
+    }
+
+    .disease-info {
+      background: linear-gradient(135deg, #fff2f0 0%, #ffccc7 100%);
+      border: 2px solid #ffaaa5;
+      color: #a8071a;
+    }
+
+    .download-btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background: linear-gradient(45deg, #52c41a, #73d13d);
+      color: white;
+      text-decoration: none;
+      border-radius: 25px;
+      margin-top: 15px;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+
+    .download-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(82, 196, 26, 0.4);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, rgba(0, 96, 100, 0.9) 0%, rgba(0, 77, 64, 0.9) 100%);
+      backdrop-filter: blur(10px);
+      color: white;
+      margin-top: 60px;
+      font-size: 1.1rem;
+      animation: footerSlideUp 1s ease-out 2s both;
+    }
+
+    @keyframes footerSlideUp {
+      from { transform: translateY(100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Dark Mode */
+    .dark {
+      background: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 100%);
+      color: #eee;
+    }
+
+    .dark .container {
+      background: rgba(30, 30, 30, 0.95);
+      color: #eee;
+    }
+
+    .dark .upload-section {
+      background: rgba(40, 40, 40, 0.8);
+      border-color: rgba(102, 126, 234, 0.5);
+    }
+
+    .dark input[type="file"] {
+      background: rgba(50, 50, 50, 0.9);
+      color: #eee;
+      border-color: rgba(102, 126, 234, 0.5);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container {
+        margin: 20px;
+        padding: 20px;
+      }
+
+      .btn-choice {
+        display: block;
+        margin: 10px auto;
+        width: 80%;
+      }
+
+      .logo-title {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Floating Particles -->
+  <div class="particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <header>
+    <div class="logo-title">
+      <div class="logo">
+        <i class="fas fa-fish" style="font-size: 2rem; color: #4ecdc4;"></i>
+      </div>
+      <h1>AquaVision : AI-Powered Fish Species Detection and Disease Analysis</h1>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="/"><i class="fas fa-home"></i> Home</a>
+    <a href="/about"><i class="fas fa-info-circle"></i> About</a>
+    <a href="/upload" class="active"><i class="fas fa-upload"></i> Upload</a>
+    <a href="/history"><i class="fas fa-history"></i> History</a>
+    <a href="/contact"><i class="fas fa-envelope"></i> Contact</a>
+  </nav>
+
+  <!-- Dark Mode Toggle -->
+  <button class="dark-toggle" onclick="toggleDark()">
+    <i class="fas fa-moon"></i>
+  </button>
+  <!-- Main Container -->
+  <div class="container">
+    <h1>🐟 AquaVision Classifier</h1>
+    <p>Upload a fish image to analyze species or detect disease.</p>
+
+    <!-- Button Choice -->
+    <div class="btn-container">
+      <button class="btn-choice" onclick="showSection('species')">🔍 Identify Species</button>
+      <button class="btn-choice" onclick="showSection('disease')">🦠 Detect Disease</button>
+    </div>
+
+    <!-- Species Form -->
+    <div id="species-section" class="upload-section" style="display:none;">
+      <h2>🐟 Species Identification</h2>
+      <form method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="task" value="species">
+        <input type="file" name="image" accept="image/*" required>
+        <br><br>
+        <input type="submit" value="Upload & Identify Species">
+      </form>
+    </div>
+
+    <!-- Disease Form -->
+    <div id="disease-section" class="upload-section" style="display:none;">
+      <h2>🦠 Disease Detection</h2>
+      <form method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="task" value="disease">
+        <input type="file" name="image" accept="image/*" required>
+        <br><br>
+        <input type="submit" value="Upload & Detect Disease">
+      </form>
+    </div>
+
+    <!-- Show result -->
+    {% if result %}
+      <div class="result" style="background: #004d40; color: white; padding: 15px; border-radius: 8px; margin-top: 20px;">
+        <h3>🔍 Analysis Result</h3>
+
+        {% if result.error %}
+          {% if 'Not a fish' in result.error %}
+            <div style="background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px; border-radius: 6px; color: #856404; margin: 10px 0;">
+              <h4 style="margin: 0; color: #856404;">⚠️ Not a Fish</h4>
+              <p style="margin: 8px 0;">Please upload an image of a real fish for analysis.</p>
+              <small>Tip: Avoid cartoons, drawings, or unrelated objects.</small>
+            </div>
+          {% else %}
+            <p style="color: #d9534f; margin: 10px 0;">❌ {{ result.error }}</p>
+          {% endif %}
+        {% else %}
+          {% if request.form.get('task') == 'species' %}
+            <p><strong>🐟 Species:</strong> {{ result.species.class }}</p>
+          {% elif request.form.get('task') == 'disease' %}
+            <p><strong>✅ Disease:</strong> {{ result.disease.class }}</p>
+          {% endif %}
+
+          {% if uploaded_image %}
+            <img src="{{ uploaded_image }}" alt="Uploaded Fish" style="max-width:100%; border-radius:8px; margin-top:15px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+
+          {% endif %}
+        {% endif %}
+      </div>
+
+<!--       ✅ Species Info Panel-->
+      {% if not result.error and request.form.get('task') == 'species' and result.species and result.species.class in SPECIES_INFO %}
+      <div style="background: #e6f7ff; border: 1px solid #91d5ff; border-radius: 8px; padding: 16px; margin: 20px 0; color: #01110e;">
+        <h3 style="margin: 0 0 10px; color: #0050b3;">📘 About {{ SPECIES_INFO[result.species.class]['Common Name'] }}</h3>
+        <p><strong>Scientific Name:</strong> {{ SPECIES_INFO[result.species.class]['Scientific Name'] }}</p>
+        <p><strong>Family:</strong> {{ SPECIES_INFO[result.species.class]['Family'] }}</p>
+        <p>{{ SPECIES_INFO[result.species.class]['Notes'] }}</p>
+        <a href="/download_pdf?result=species&name={{ result.species.class }}" class="download-btn">📥 Download PDF</a>
+      </div>
+      {% endif %}
+
+      <!-- ✅ Disease Info Panel -->
+      {% if not result.error and request.form.get('task') == 'disease' and result.disease and result.disease.class in DISEASE_INFO %}
+      <div style="background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 8px; padding: 16px; margin: 20px 0; color: #721c24;">
+        <h3 style="margin: 0 0 10px; color: #721c24;">⚠️ {{ result.disease.class }} - Disease Information</h3>
+        <p><strong>Description:</strong> {{ DISEASE_INFO[result.disease.class]['Description'] }}</p>
+<!--        <p><strong>Symptoms:</strong> {{ DISEASE_INFO[result.disease.class]['Symptoms'] }}</p>-->
+<!--        <p><strong>Precautions:</strong> {{ DISEASE_INFO[result.disease.class]['Precautions'] }}</p>-->
+        <a href="/download_pdf?result=disease&name={{ result.disease.class }}" class="download-btn">📥 Download PDF</a>
+      </div>
+      {% endif %}
+
+    <a href="/upload" class="refresh-btn">
+    🔄
+  </a>
+
+
+    {% endif %}
+    <!-- Show Result -->
+<!--{% if result %}-->
+<!--  <div class="result" style="background: #004d40; color: white; padding: 15px; border-radius: 8px; margin-top: 20px;">-->
+<!--    <h3><i class="fas fa-search"></i> Analysis Result</h3>-->
+
+<!--    {% if result.error %}-->
+<!--      <p style="color: #d9534f;"><i class="fas fa-exclamation-triangle"></i> {{ result.error }}</p>-->
+<!--    {% else %}-->
+<!--      &lt;!&ndash; Show Species Result &ndash;&gt;-->
+<!--      {% if request.form.get('task') == 'species' %}-->
+<!--        <p><strong>🐟 Identified Species:</strong> {{ result.species.class }}</p>-->
+<!--      {% elif request.form.get('task') == 'disease' %}-->
+<!--        <p><strong>🦠 Detected Disease:</strong> {{ result.disease.class }}</p>-->
+<!--      {% endif %}-->
+
+<!--      {% if uploaded_image %}-->
+<!--        <img src="{{ uploaded_image }}" alt="Uploaded Fish" style="max-width:100%; border-radius:8px; margin-top:15px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">-->
+<!--      {% endif %}-->
+<!--    {% endif %}-->
+<!--  </div>-->
+
+<!--  &lt;!&ndash; ✅ Species Info Panel &ndash;&gt;-->
+<!--  {% if not result.error and request.form.get('task') == 'species' and result.species and result.species.class in SPECIES_INFO %}-->
+<!--    <div style="background: #e6f7ff; border: 1px solid #91d5ff; border-radius: 8px; padding: 16px; margin: 20px 0; color: #01110e;">-->
+<!--      <h3 style="margin: 0 0 10px; color: #0050b3;"><i class="fas fa-book"></i> About {{ SPECIES_INFO[result.species.class]['Common Name'] }}</h3>-->
+<!--      <p><strong>Scientific Name:</strong> {{ SPECIES_INFO[result.species.class]['Scientific Name'] }}</p>-->
+<!--      <p><strong>Family:</strong> {{ SPECIES_INFO[result.species.class]['Family'] }}</p>-->
+<!--      <p>{{ SPECIES_INFO[result.species.class]['Description'] }}</p>-->
+<!--      <a href="/download_pdf?result=species&name={{ result.species.class }}" class="download-btn">-->
+<!--        <i class="fas fa-download"></i> Download Species Report (PDF)-->
+<!--      </a>-->
+<!--    </div>-->
+<!--  {% endif %}-->
+
+  <!-- ✅ Disease Info Panel -->
+<!--  {% if not result.error and request.form.get('task') == 'disease' and result.disease and result.disease.class in DISEASE_INFO %}-->
+<!--    <div style="background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 8px; padding: 16px; margin: 20px 0; color: #721c24;">-->
+<!--      <h3 style="margin: 0 0 10px; color: #721c24;"><i class="fas fa-book-medical"></i> {{ result.disease.class }} - Disease Information</h3>-->
+<!--      <p><strong>Description:</strong> {{ DISEASE_INFO[result.disease.class]['Description'] }}</p>-->
+<!--      <p><strong>Symptoms:</strong> {{ DISEASE_INFO[result.disease.class]['Symptoms'] }}</p>-->
+<!--      <p><strong>Precautions:</strong> {{ DISEASE_INFO[result.disease.class]['Precautions'] }}</p>-->
+<!--      <a href="/download_pdf?result=disease&name={{ result.disease.class }}" class="download-btn">-->
+<!--        <i class="fas fa-download"></i> Download Disease Guide (PDF)-->
+<!--      </a>-->
+<!--    </div>-->
+<!--  {% endif %}-->
+    <!-- ✅ Disease Info Panel -->
+<!--{% if not result.error and request.form.get('task') == 'disease' and result.disease and result.disease.class in DISEASE_INFO %}-->
+<!--<div style="background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 8px; padding: 16px; margin: 20px 0; color: #721c24;">-->
+<!--  <h3 style="margin: 0 0 10px; color: #721c24;"><i class="fas fa-virus"></i> {{ result.disease.class }}</h3>-->
+<!--  <p><strong>Description:</strong> {{ DISEASE_INFO[result.disease.class]['Description'] }}</p>-->
+<!--  <p><strong>Symptoms:</strong> {{ DISEASE_INFO[result.disease.class]['Symptoms'] }}</p>-->
+<!--  <p><strong>Precautions:</strong> {{ DISEASE_INFO[result.disease.class]['Precautions'] }}</p>-->
+<!--  <a href="/download_pdf?result=disease&name={{ result.disease.class }}" class="download-btn">-->
+<!--    <i class="fas fa-download"></i> Download Disease Guide (PDF)-->
+<!--  </a>-->
+<!--</div>-->
+<!--{% endif %}-->
+<!--{% endif %}-->
+  </div>
+
+  <footer>
+    &copy; 2025 AquaVision. All rights reserved.
+  </footer>
+  <!-- JavaScript -->
+  <script>
+    function deleteRecord(id) {
+      if (confirm(`Are you sure you want to delete record ${id}?`)) {
+        // Find and remove the row
+        const rows = document.querySelectorAll('#historyTable tbody tr');
+        if (rows[id - 1]) {
+          rows[id - 1].style.animation = 'slideOut 0.3s ease-out';
+          setTimeout(() => {
+            rows[id - 1].remove();
+          }, 300);
+        }
+        alert(`Record ${id} deleted successfully`);
+      }
+    }
+    function showSection(type) {
+      const sections = document.querySelectorAll('.upload-section');
+      sections.forEach(section => {
+        section.style.display = 'none';
+        section.style.animation = 'none';
+      });
+
+      const targetSection = document.getElementById(type + '-section');
+      targetSection.style.display = 'block';
+      targetSection.style.animation = 'sectionFadeIn 0.8s ease-out';
+
+      // Show sample result for demonstration
+      document.getElementById('sample-result').style.display = 'block';
+    }
+
+    function toggleDark() {
+      document.body.classList.toggle('dark');
+      const icon = document.querySelector('.dark-toggle i');
+      if (document.body.classList.contains('dark')) {
+        icon.className = 'fas fa-sun';
+      } else {
+        icon.className = 'fas fa-moon';
+      }
+    }
+
+    // Add some interactive effects
+    document.addEventListener('mousemove', (e) => {
+      const particles = document.querySelectorAll('.particle');
+      particles.forEach((particle, index) => {
+        const speed = (index + 1) * 0.01;
+        const x = (window.innerWidth - e.pageX * speed) / 100;
+        const y = (window.innerHeight - e.pageY * speed) / 100;
+
+        particle.style.transform = `translate(${x}px, ${y}px)`;
+      });
+    });
+
+    // Add loading animation for form submissions
+    document.querySelectorAll('form').forEach(form => {
+      form.addEventListener('submit', function(e) {
+        const submitBtn = this.querySelector('input[type="submit"]');
+        submitBtn.value = '🔄 Processing...';
+        submitBtn.style.background = 'linear-gradient(135deg, #ffa726 0%, #ff7043 100%)';
+      });
+    });
+
+    // Add hover effects to buttons
+    document.querySelectorAll('.btn-choice').forEach(button => {
+      button.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-5px) scale(1.05) rotateX(5deg)';
+      });
+
+      button.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0) scale(1) rotateX(0deg)';
+      });
+    });
+
+    // Auto-show species section on load for demo
+    setTimeout(() => {
+      showSection('species');
+    }, 2000);
+  </script>
+</body>
+</html>

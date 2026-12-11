@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AquaVision - Fish Classifier</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; background: #f4f8fb; }
+    .container { max-width: 700px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    h1 { color: #0077cc; text-align: center; }
+    h2 { color: #005588; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+
+    .btn-container {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin: 30px 0;
+    }
+    .btn-choice {
+      padding: 15px 30px; font-size: 16px;
+      background: #0077cc; color: white; border: none; border-radius: 6px; cursor: pointer;
+    }
+    .btn-choice:hover { background: #005fa3; }
+
+    .upload-section {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      border: 2px dashed #0077cc;
+      border-radius: 8px;
+      background: #f0f8ff;
+    }
+
+    .result {
+      margin-top: 15px;
+      padding: 15px;
+      background: #e6f7ff;
+      border-radius: 6px;
+      font-size: 1.1em;
+    }
+
+    img.preview {
+      max-width: 100%; border-radius: 8px; margin-top: 10px;
+    }
+
+    .close-btn {
+      display: inline-block; margin-top: 10px;
+      color: #0077cc; text-decoration: underline; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>🐟 AquaVision Classifier</h1>
+  <p>Upload a fish image to analyze species or detect disease.</p>
+
+  <!-- Buttons -->
+  <div class="btn-container">
+    <button class="btn-choice" onclick="showSection('species')">🔍 Identify Species</button>
+    <button class="btn-choice" onclick="showSection('disease')">🦠 Detect Disease</button>
+  </div>
+
+  <!-- Species Section -->
+  <div id="species-section" class="upload-section">
+    <h2>🐟 Species Identification</h2>
+    <form method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="task" value="species">
+      <input type="file" name="image" accept="image/*" required>
+      <br><br>
+      <input type="submit" value="Upload & Identify Species">
+    </form>
+
+    {% if result and task == 'species' %}
+    <div class="result">
+      <p><strong>Species:</strong> {{ result.class }} (Confidence: {{ '%.1f'|format(result.confidence * 100) }}%)</p>
+      <img src="{{ uploaded_image }}" alt="Uploaded" class="preview">
+      <div class="close-btn" onclick="hideAll()">← Back to Menu</div>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Disease Section -->
+  <div id="disease-section" class="upload-section">
+    <h2>🦠 Disease Detection</h2>
+    <form method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="task" value="disease">
+      <input type="file" name="image" accept="image/*" required>
+      <br><br>
+      <input type="submit" value="Upload & Detect Disease">
+    </form>
+
+    {% if result and task == 'disease' %}
+    <div class="result">
+      <p><strong>Disease:</strong> {{ result.class }} (Confidence: {{ '%.1f'|format(result.confidence * 100) }}%)</p>
+      <img src="{{ uploaded_image }}" alt="Uploaded" class="preview">
+      <div class="close-btn" onclick="hideAll()">← Back to Menu</div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+  function showSection(type) {
+    document.getElementById('species-section').style.display = 'none';
+    document.getElementById('disease-section').style.display = 'none';
+    document.getElementById(type + '-section').style.display = 'block';
+  }
+  function hideAll() {
+    document.getElementById('species-section').style.display = 'none';
+    document.getElementById('disease-section').style.display = 'none';
+  }
+</script>
+</body>
+</html>
